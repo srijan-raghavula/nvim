@@ -1,6 +1,15 @@
-require("theprimeagen.set")
-require("theprimeagen.remap")
-require("theprimeagen.lazy_init")
+-- Force Neovim in WSL to use Windows clipboard (no X11 shenanigans)
+vim.g.clipboard = {
+    name = "WslClipboard",
+    copy = { ["+"] = "clip.exe", ["*"] = "clip.exe" },
+    paste = { ["+"] = "powershell.exe -noprofile Get-Clipboard", ["*"] = "powershell.exe -noprofile Get-Clipboard" },
+    cache_enabled = 0,
+}
+
+
+require("shreezn.set")
+require("shreezn.remap")
+require("shreezn.lazy_init")
 
 -- DO.not
 -- DO NOT INCLUDE THIS
@@ -13,8 +22,10 @@ require("theprimeagen.lazy_init")
 -- DO NOT INCLUDE THIS
 -- DO.not
 
+AddColors()
+
 local augroup = vim.api.nvim_create_augroup
-local ThePrimeagenGroup = augroup('ThePrimeagen', {})
+local ShreeznGroup = augroup('Shreezn', {})
 
 local autocmd = vim.api.nvim_create_autocmd
 local yank_group = augroup('HighlightYank', {})
@@ -40,14 +51,14 @@ autocmd('TextYankPost', {
     end,
 })
 
-autocmd({"BufWritePre"}, {
-    group = ThePrimeagenGroup,
+autocmd({ "BufWritePre" }, {
+    group = ShreeznGroup,
     pattern = "*",
     command = [[%s/\s\+$//e]],
 })
 
 autocmd('LspAttach', {
-    group = ThePrimeagenGroup,
+    group = ShreeznGroup,
     callback = function(e)
         local opts = { buffer = e.buf }
         vim.keymap.set("n", "gd", function() vim.lsp.buf.definition() end, opts)
@@ -66,3 +77,10 @@ autocmd('LspAttach', {
 vim.g.netrw_browse_split = 0
 vim.g.netrw_banner = 0
 vim.g.netrw_winsize = 25
+
+vim.diagnostic.config({
+    virtual_text = true,
+    signs = true,
+    underline = true,
+    update_in_insert = false, -- Don't show errors while typing
+})
