@@ -1,10 +1,10 @@
 -- Force Neovim in WSL to use Windows clipboard (no X11 shenanigans)
-vim.g.clipboard = {
-    name = "WslClipboard",
-    copy = { ["+"] = "clip.exe", ["*"] = "clip.exe" },
-    paste = { ["+"] = "powershell.exe -noprofile Get-Clipboard", ["*"] = "powershell.exe -noprofile Get-Clipboard" },
-    cache_enabled = 0,
-}
+-- vim.g.clipboard = {
+--  name = "WslClipboard",
+--    copy = { ["+"] = "clip.exe", ["*"] = "clip.exe" },
+--    paste = { ["+"] = "powershell.exe -noprofile Get-Clipboard", ["*"] = "powershell.exe -noprofile Get-Clipboard" },
+--    cache_enabled = 0,
+--}
 
 
 require("shreezn.set")

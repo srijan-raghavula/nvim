@@ -12,6 +12,7 @@ return {
             local ls = require("luasnip")
             ls.filetype_extend("javascript", { "jsdoc" })
             ls.filetype_extend("javascript", { "html" })
+            require("luasnip.loaders.from_vscode").lazy_load()
 
             --- TODO: What is expand?
             vim.keymap.set({ "i" }, "<C-s>e", function() ls.expand() end, { silent = true })
